@@ -1,0 +1,62 @@
+package SistemPengelolaanDataKos.Pertemuan_7;
+
+public class Kamar {
+
+    private int nomorKamar;
+    private double hargaPerBulan;
+    private String namaPenghuni;
+    private int lamaSewa;
+
+    public Kamar(int nomorKamar, double hargaPerBulan) {
+        this.nomorKamar = nomorKamar;
+        this.hargaPerBulan = hargaPerBulan;
+        this.namaPenghuni = "-";
+        this.lamaSewa = 0;
+    }
+
+    public int getNomorKamar() {
+        return nomorKamar;
+    }
+
+    public double getHargaPerBulan() {
+        return hargaPerBulan;
+    }
+
+    public String getNamaPenghuni() {
+        return namaPenghuni;
+    }
+
+    public boolean isTerisi() {
+        return lamaSewa > 0;
+    }
+
+    public void isiKamar(String nama, int lama) {
+        if (lama > 0) {
+            namaPenghuni = nama;
+            lamaSewa = lama;
+        }
+    }
+
+    public void kosongkanKamar() {
+        namaPenghuni = "-";
+        lamaSewa = 0;
+    }
+
+    public double hitungTotalBayar() {
+        return hargaPerBulan * lamaSewa;
+    }
+
+    public void tampilkanInfo() {
+        System.out.println("Kamar " + nomorKamar + " | Rp "
+                + (int) hargaPerBulan + "/bulan");
+
+        if (isTerisi()) {
+            System.out.println("Terisi oleh " + namaPenghuni
+                    + " (" + lamaSewa + " bulan)");
+        } else {
+            System.out.println("Kosong");
+        }
+
+        System.out.println("-------------------------");
+    }
+}
