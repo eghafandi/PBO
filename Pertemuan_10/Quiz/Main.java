@@ -12,12 +12,12 @@ public class Main {
 
         for (Hewan hewan : daftarHewan) {
 
-            System.out.println("===============================");
+            System.out.println("================================");
 
             hewan.tampilkanInfo();
             hewan.bergerak();
         }
 
-        System.out.println("===============================");
+        System.out.println("================================");
     }
 }
